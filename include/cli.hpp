@@ -88,7 +88,7 @@ namespace cmd {
         *out() = out_bin;
 
         ::system(std::format(
-            "cc -O{} -o {} {}",
+            "cc -O{} -o '{}' '{}'",
             _opt_lvl, *out(), out_c
         ).c_str());
 
@@ -100,7 +100,7 @@ namespace cmd {
         *out() = "/tmp/brainflop";
         build(file);
         ::system(std::format(
-            "{}", *out()
+            "'{}'", *out()
         ).c_str());
     }
 };
@@ -169,12 +169,12 @@ inline void execute()
             cr::print("Compiled \033[35m", _input_file, "\033[0m to \033[32m", out_c, "\033[0m");
         }
 
-        if (_do_build) {
+        else if (_do_build) {
             auto out_b = cmd::build(_input_file);
             cr::print("Built \033[35m", _input_file, "\033[0m outputted \033[32m", out_b, "\033[0m");
         }
 
-        if (_do_run) {
+        else if (_do_run) {
             cr::log("Running \033[33m", _input_file, "\033[0m");
             cmd::run(_input_file);
         }
