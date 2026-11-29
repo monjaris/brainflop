@@ -33,7 +33,7 @@ namespace o_short {
         HELP = 'h', OUT = 'o', OPT = 'O', MODE = 'm',
         COMPILE = 'c', BUILD = 'b', RUN = 'r',
     };
-    inline const char* get_all() { return "h:c:b:r:o:m:O:"; }
+    inline const char* get_all() { return "hc:b:r:o:m:O:"; }
 };
 
 namespace o_long {
@@ -61,7 +61,7 @@ namespace cmd {
             "USAGE:\n"
             "   -h/--help:  show help\n"
             "   -r/--run:  run a brainfuck file\n"
-            "   -n/--build:  build a brainfuck file\n"
+            "   -b/--build:  build a brainfuck file\n"
             "   -c/--compile:  compile brainfuck code to C file\n"
             "\n"
             "   -o/--out:  specify output path\n"
@@ -125,8 +125,9 @@ inline void parse()
             case o_short::RUN:     _do_run = true; _input_file = this_arg(); break;
             case o_short::OUT:     *out() = this_arg(); break;
             case o_short::MODE: {
-                try { _gen_mode = Compiler::StringToGenMode(this_arg()); break; }
+                try { _gen_mode = Compiler::StringToGenMode(this_arg()); }
                 catch(std::exception& e) { cr::log(e.what()); };
+                break;
             }
             case o_short::OPT: {
                 if (strview(this_arg()).empty()) {
