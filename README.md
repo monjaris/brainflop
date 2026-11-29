@@ -2,8 +2,6 @@
 
 Brainflop is an optimized Brainfuck compiler and runner. It can execute Brainfuck programs directly, or transpile them to C with a few different code-generation modes depending on what you're optimizing for.
 
-This isn't a naive interpreter. The compiler applies real optimizations on top of the raw instruction stream before anything gets run or generated, so both execution and the generated C output are meant to be fast.
-
 ## Features
 
 - Built with modern C++ (C++23)
@@ -22,6 +20,7 @@ yay -S brainflop  # or paru
 ## Building from source
 
 Brainflop uses [xmake](https://xmake.io) as its build system.
+YES, you need to install xmake first(all windows, macos, major linux and BSD distributions have it in their package repositories).
 
 ```sh
 git clone https://github.com/Monjaris/brainflop.git
